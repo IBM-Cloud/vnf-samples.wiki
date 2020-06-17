@@ -28,8 +28,8 @@ transfer_manager = AsperaTransferManager(client=client,
                                          
 def download_file():
     bucket_name = "vnfimages"
-    download_filename = "./BIGIP-15.0.1-0.0.11.qcow2"
-    object_name = "BIGIP-15.0.1-0.0.11.qcow2"
+    download_filename = "./image.qcow2"
+    object_name = "image.qcow2"
     # perform download
     future = transfer_manager.download(bucket_name, object_name, download_filename)
     # Wait for download to complete
@@ -37,8 +37,8 @@ def download_file():
 
 def upload_file():    
     bucket_name = "nfvconfigvault"
-    upload_filename = "./BIGIP-15.0.1-0.0.11.qcow2"
-    object_name = "BIGIP-15.0.1-0.0.11.qcow2"
+    upload_filename = "./image.qcow2"
+    object_name = "image.qcow2"
     # Perform upload
     future = transfer_manager.upload(upload_filename, bucket_name, object_name)
     # Wait for upload to complete
